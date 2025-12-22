@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Zenith YouTube Collector",
+  "version": "0.1.0",
+  "description": "Collect YouTube video URLs, search keywords, and analytics snippets into a local panel.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content-script.js"],
+      "css": ["content-style.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Zenith Collector"
+  }
+}

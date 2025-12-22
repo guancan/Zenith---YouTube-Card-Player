@@ -62,40 +62,43 @@ export const parseInputText = (text: string): VideoData[] => {
 
 // --- New Analytics Utilities ---
 
-export const formatCompactNumber = (numStr?: string | number): string => {
+export const formatCompactNumber = (numStr?: string | number, locale: 'en' | 'zh' = 'en'): string => {
   if (!numStr) return '-';
   const num = typeof numStr === 'string' ? parseInt(numStr, 10) : numStr;
   
   if (isNaN(num)) return '-';
 
-  return Intl.NumberFormat('en-US', {
+  const resolvedLocale = locale === 'zh' ? 'zh-CN' : 'en-US';
+  return Intl.NumberFormat(resolvedLocale, {
     notation: "compact",
     maximumFractionDigits: 1
   }).format(num);
 };
 
-export const formatTimeAgo = (dateString?: string): string => {
+export const formatTimeAgo = (dateString?: string, locale: 'en' | 'zh' = 'en'): string => {
   if (!dateString) return '';
   const date = new Date(dateString);
   const now = new Date();
   const seconds = Math.floor((now.getTime() - date.getTime()) / 1000);
 
+  const useZh = locale === 'zh';
+
   let interval = seconds / 31536000;
-  if (interval > 1) return Math.floor(interval) + "y ago";
+  if (interval > 1) return useZh ? `${Math.floor(interval)}年前` : Math.floor(interval) + "y ago";
   
   interval = seconds / 2592000;
-  if (interval > 1) return Math.floor(interval) + "mo ago";
+  if (interval > 1) return useZh ? `${Math.floor(interval)}个月前` : Math.floor(interval) + "mo ago";
   
   interval = seconds / 86400;
-  if (interval > 1) return Math.floor(interval) + "d ago";
+  if (interval > 1) return useZh ? `${Math.floor(interval)}天前` : Math.floor(interval) + "d ago";
   
   interval = seconds / 3600;
-  if (interval > 1) return Math.floor(interval) + "h ago";
+  if (interval > 1) return useZh ? `${Math.floor(interval)}小时前` : Math.floor(interval) + "h ago";
   
   interval = seconds / 60;
-  if (interval > 1) return Math.floor(interval) + "m ago";
+  if (interval > 1) return useZh ? `${Math.floor(interval)}分钟前` : Math.floor(interval) + "m ago";
   
-  return "Just now";
+  return useZh ? "刚刚" : "Just now";
 };
 
 export const fetchVideoDetails = async (videoIds: string[], apiKey: string): Promise<Record<string, Partial<VideoData>>> => {

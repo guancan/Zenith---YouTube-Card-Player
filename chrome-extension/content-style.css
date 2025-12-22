@@ -1,0 +1,188 @@
+.zenith-collect-anchor {
+  position: relative !important;
+  padding-right: 26px;
+}
+
+.zenith-collect-btn {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 68, 68, 0.9);
+  background: rgba(239, 68, 68, 0.92);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.zenith-collect-btn:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+
+.zenith-collect-anchor:hover .zenith-collect-btn,
+.zenith-collect-btn:focus {
+  opacity: 1;
+}
+
+.zenith-collect-btn[data-collected="true"] {
+  opacity: 1;
+  background: rgba(16, 185, 129, 0.95);
+  border-color: rgba(16, 185, 129, 0.95);
+}
+
+#zenith-collector-root {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 280px;
+  max-height: 60vh;
+  background: #111827;
+  color: #f9fafb;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  z-index: 999999;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#zenith-collector-root * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.zenith-collector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.zenith-collector-title {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.zenith-collector-count {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.2);
+  color: #fecaca;
+  font-size: 11px;
+}
+
+.zenith-collector-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zenith-collector-label {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.zenith-collector-input {
+  width: 100%;
+  background: #0b1220;
+  color: #f9fafb;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+.zenith-collector-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.zenith-collector-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.zenith-collector-item-title {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.zenith-collector-item-remove {
+  border: none;
+  background: transparent;
+  color: #f87171;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.zenith-collector-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.zenith-collector-btn {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.zenith-collector-btn-primary {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.zenith-collector-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e5e7eb;
+}
+
+.zenith-collector-footer {
+  padding: 8px 12px 12px;
+  color: #9ca3af;
+  font-size: 10px;
+}
+
+.zenith-collector-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 320px;
+  background: rgba(17, 24, 39, 0.95);
+  color: #f9fafb;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  z-index: 999999;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}

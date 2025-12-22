@@ -15,6 +15,6 @@ View your app in AI Studio: https://ai.studio/apps/drive/1qbPcavFD8Q1q6r4V-Vy-s-
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. Set the `YTB_DATA_API` in [.env.local](.env.local) to your YouTube Data API key (used as default)
 3. Run the app:
    `npm run dev`
